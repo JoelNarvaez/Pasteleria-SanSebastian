@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnos | Pastelería</title>
+
+    <link rel="stylesheet" href="../css/turnos.css">
+
+    <!-- VALIDACIÓN DE SESIÓN -->
+    <script>
+        const u = JSON.parse(localStorage.getItem("usuario"));
+        if (!u) location.href = "login.html";
+    </script>
+
+    <!-- Generador de menú + protección por roles -->
+    <script defer src="../js/auth.js"></script>
+
+    <!-- Lógica de turnos -->
+    <script defer src="../js/turnos.js"></script>
+</head>
+
+<body>
+
+    <!--              SIDEBAR IZQUIERDA        -->
+    <aside class="sidebar">
+        <h2 class="brand">Pastelería</h2>
+
+        <!-- AQUÍ SE GENERA EL MENÚ DINÁMICO -->
+        <nav id="menuNavegacion"></nav>
+
+        <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
+    </aside>
+
+    <!--              CONTENIDO                -->
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+        <header class="page-header">
+            <div>
+                <h1 class="page-title">Gestión de Turnos</h1>
+                <p class="page-subtitle" id="info-usuario">Cargando...</p>
+            </div>
+        </header>
+
+        <!-- GRID DE TURNOS -->
+        <section class="turnos-wrapper">
+            
+            <!-- PANEL DE CONTROL -->
+            <div class="control-panel">
+                
+                <!-- TURNO ACTUAL -->
+                <div class="card turno-actual-card">
+                    <h3 class="card-title">Estado del Turno</h3>
+                    
+                    <div id="turno-actual" class="turno-info">
+                        <div class="loading-state">Cargando información del turno...</div>
+                    </div>
+                </div>
+
+                <!-- ABRIR TURNO -->
+                <div class="card abrir-turno-card" id="abrir-section" style="display:none;">
+                    <h3 class="card-title">Abrir Nuevo Turno</h3>
+                    
+                    <div class="form-group">
+                        <label for="monto_inicial">Monto inicial en caja ($):</label>
+                        <input type="number" id="monto_inicial" class="form-input" placeholder="0.00" step="0.01" min="0" required>
+                    </div>
+
+                    <button class="btn btn-open" onclick="abrirTurno()">
+                        Abrir Turno
+                    </button>
+                </div>
+
+                <!-- CERRAR TURNO -->
+                <div class="card cerrar-turno-card" id="cerrar-section" style="display:none;">
+                    <h3 class="card-title">Cerrar Turno</h3>
+                    
+                    <div class="form-group">
+                        <label for="monto_final">Monto final en caja ($):</label>
+                        <input type="number" id="monto_final" class="form-input" placeholder="0.00" step="0.01" min="0" required>
+                    </div>
+
+                    <button class="btn btn-close" onclick="cerrarTurno()">
+                        Cerrar Turno
+                    </button>
+                    
+                    <p class="info-text">
+                        <strong>Nota:</strong> Al cerrar el turno se calculará la diferencia entre el monto inicial y final.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- HISTORIAL DE TURNOS -->
+            <div class="card historial-card">
+                <h3 class="card-title">Historial de Turnos</h3>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Empleado</th>
+                                <th>Inicio</th>
+                                <th>Fin</th>
+                                <th>Monto Inicial</th>
+                                <th>Monto Final</th>
+                                <th>Diferencia</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-turnos">
+                            <tr>
+                                <td colspan="8" class="empty-state">Sin turnos registrados</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        function logout() {
+            localStorage.removeItem("usuario");
+            location.href = "login.html";
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+/*  FUENTE MODERNA (GOOGLE FONTS)  */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/*   ESTILOS GENERALES             */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  font-family: "Poppins", sans-serif;
+}
+
+.login-container {
+  width: 380px;
+  padding: 40px 35px;
+
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #333;
+}
+
+#form-login {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* INPUTS */
+#form-login input {
+  padding: 12px 15px;
+  margin-bottom: 15px;
+
+  border-radius: 10px;
+  border: 1px solid #ddd;
+
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 15px;
+  outline: none;
+
+  transition: 0.3s;
+}
+
+#form-login input:focus {
+  border-color: #ff7ba0;
+  box-shadow: 0 0 5px rgba(255, 123, 160, 0.5);
+}
+
+/* ------------------------------- */
+/*   BOTÓN                         */
+/* ------------------------------- */
+button {
+  padding: 12px;
+  background: #ff7ba0;
+  color: white;
+  border: none;
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background: #ff4f80;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* MENSAJE DE ERROR */
+#error {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #d80032;
+  font-weight: 500;
+}

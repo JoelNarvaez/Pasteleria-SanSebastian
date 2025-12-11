@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Pastelería</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <script defer src="../js/auth.js"></script>
+    <script defer src="../js/dashboard.js"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!--   SIDEBAR LATERAL     -->
+    <aside class="sidebar">
+
+        <h2 class="brand">Pastelería</h2>
+
+        <nav id="menu">
+
+            <!-- VISTO SOLO POR EMPLEADO -->
+            <a href="./ventas.html" data-role="empleado">Nueva Venta</a>
+            <a href="./encargos.html" data-role="empleado">Encargos</a>
+
+            <!-- VISTO POR AMBOS -->
+            <a href="./inventario.html" data-role="admin">Inventario</a>
+            <a href="./productos.html" data-role="empleado">Productos</a>
+
+            <!-- ACCIONES DEL EMPLEADO -->
+            <a href="./turnos.html" data-role="empleado">Abrir/Cerrar Turno</a>
+
+            <!-- SOLO ADMIN -->
+            <!-- <a href="./turnos-admin.html" data-role="admin">Turnos (Admin)</a> -->
+            <a href="./reportes.html" data-role="admin">Reportes</a>
+
+        </nav>
+
+        <button class="logout-btn" id="btnLogout">Cerrar sesión</button>
+    </aside>
+
+    <!--     CONTENIDO         -->
+    <main class="content">
+
+        <header class="header">
+            <h1 id="dashboardTitle">Bienvenido</h1>
+            <p id="userName">Cargando...</p>
+        </header>
+
+        <!-- TARJETAS  -->
+        <section class="cards">
+
+            <div class="card">
+                <h3>Ventas del Día</h3>
+                <p class="number" id="ventasDia">$0.00</p>
+            </div>
+
+            <div class="card">
+                <h3>Encargos Pendientes</h3>
+                <p class="number" id="encargosPendientes">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Productos con Bajo Stock</h3>
+                <p class="number" id="productosBajoStock">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Caja del Día</h3>
+                <p class="number" id="cajaDia">$0.00</p>
+            </div>
+
+        </section>
+
+        <!-- LISTA DE VENTAS RECIENTES -->
+        <section class="panel">
+            <h2>Ventas Recientes</h2>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaRecientes">
+                    <tr><td colspan="2">Sin datos por ahora…</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

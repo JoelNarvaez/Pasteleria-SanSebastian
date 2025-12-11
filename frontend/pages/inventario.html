@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario | Admin</title>
+    <link rel="stylesheet" href="../css/inventario.css">
+    
+    <!-- Control de acceso -->
+    <script defer src="../js/auth.js"></script>
+    <!-- Lógica de inventario -->
+    <script defer src="../js/inventario.js"></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="brand">Pastelería Admin</h2>
+
+        <nav id="menuNavegacion">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="inventario.html" class="active">Inventario</a>
+            <a href="reportes.html">Reportes</a>
+            <a href="usuarios.html">Usuarios</a>
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+        <header class="page-header">
+            <div>
+                <h1 class="page-title">Gestión de Inventario</h1>
+                <p class="page-subtitle">Control completo de productos y stock</p>
+            </div>
+        </header>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="productos" onclick="cambiarTab('productos')">Productos</button>
+            <button class="tab-btn" data-tab="historial" onclick="cambiarTab('historial')">Historial de Cambios</button>
+            <button class="tab-btn" data-tab="alertas" onclick="cambiarTab('alertas')">Alertas de Stock</button>
+        </div>
+
+        <!-- TAB: PRODUCTOS -->
+        <div id="tab-productos" class="tab-content active">
+            
+            <!-- ESTADÍSTICAS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Productos</div>
+                    <div class="stat-value" id="stat-total">0</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Stock Crítico</div>
+                    <div class="stat-value" id="stat-critico">0</div>
+                    <div class="stat-description">Menos de 5 unidades</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-label">Sin Stock</div>
+                    <div class="stat-value" id="stat-agotado">0</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">Valor Total</div>
+                    <div class="stat-value" id="stat-valor">$0.00</div>
+                </div>
+            </div>
+
+            <!-- BÚSQUEDA Y FILTROS -->
+            <div class="toolbar">
+                <div class="search-container">
+                    <input type="text" id="buscar-producto" class="search-input" placeholder="Buscar productos...">
+                    <button class="btn-search" onclick="buscarProductos()">Buscar</button>
+                </div>
+                <div class="filter-buttons">
+                    <select id="filtro-tamano" class="filter-select" onchange="aplicarFiltros()">
+                        <option value="todos">Todos los tamaños</option>
+                        <option value="individual">Individual</option>
+                        <option value="chico">Chico</option>
+                        <option value="mediano">Mediano</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                    <select id="filtro-stock" class="filter-select" onchange="aplicarFiltros()">
+                        <option value="todos">Todos</option>
+                        <option value="normal">En stock normal</option>
+                        <option value="bajo">Stock bajo</option>
+                        <option value="critico">Stock crítico</option>
+                        <option value="agotado">Agotados</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="abrirModalProducto()">Agregar Producto</button>
+            </div>
+
+            <!-- TABLA DE PRODUCTOS -->
+            <div class="card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Tamaño</th>
+                                <th>Descripción</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-productos">
+                            <tr>
+                                <td colspan="8" class="empty-state">Cargando productos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: HISTORIAL -->
+        <div id="tab-historial" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Historial de Cambios en Inventario</h3>
+                    <div class="filter-date">
+                        <label>Desde:</label>
+                        <input type="date" id="fecha-desde" onchange="filtrarHistorial()">
+                        <label>Hasta:</label>
+                        <input type="date" id="fecha-hasta" onchange="filtrarHistorial()">
+                        <button class="btn-secondary" onclick="limpiarFiltrosFecha()">Limpiar</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Acción</th>
+                                <th>Producto</th>
+                                <th>Cambios</th>
+                                <th>Usuario</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-historial">
+                            <tr>
+                                <td colspan="6" class="empty-state">Cargando historial...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: ALERTAS -->
+        <div id="tab-alertas" class="tab-content">
+            <div class="alertas-grid">
+                <div class="alert-section">
+                    <h3 class="alert-title danger">Stock Crítico (menos de 5)</h3>
+                    <div id="alertas-critico" class="alertas-list">
+                        <p class="empty-state">Sin alertas críticas</p>
+                    </div>
+                </div>
+                <div class="alert-section">
+                    <h3 class="alert-title warning">Stock Bajo (5-9 unidades)</h3>
+                    <div id="alertas-bajo" class="alertas-list">
+                        <p class="empty-state">Sin alertas de stock bajo</p>
+                    </div>
+                </div>
+                <div class="alert-section">
+                    <h3 class="alert-title info">Próximos a agotar (10-15 unidades)</h3>
+                    <div id="alertas-proximo" class="alertas-list">
+                        <p class="empty-state">Todo bien</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL PRODUCTO -->
+    <div id="modal-producto" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Agregar Producto</h3>
+                <button class="modal-close" onclick="cerrarModalProducto()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-producto">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre:</label>
+                            <input type="text" id="nombre" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tamano">Tamaño:</label>
+                            <select id="tamano" class="form-select" required>
+                                <option value="">Seleccionar</option>
+                                <option value="individual">Individual</option>
+                                <option value="chico">Chico</option>
+                                <option value="mediano">Mediano</option>
+                                <option value="grande">Grande</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcion">Descripción:</label>
+                        <textarea id="descripcion" class="form-textarea" rows="2" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="precio">Precio ($):</label>
+                            <input type="number" id="precio" class="form-input" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="stock">Stock:</label>
+                            <input type="number" id="stock" class="form-input" min="0" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-cancel" onclick="cerrarModalProducto()">Cancelar</button>
+                        <button type="submit" id="btn-guardar" class="btn-save">Guardar</button>
+                        <button type="button" id="btn-actualizar" class="btn-update" style="display:none;" onclick="actualizarProducto()">Actualizar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AJUSTE DE STOCK -->
+    <div id="modal-stock" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>Ajustar Stock</h3>
+                <button class="modal-close" onclick="cerrarModalStock()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Producto:</strong> <span id="stock-producto-nombre"></span></p>
+                <p><strong>Stock actual:</strong> <span id="stock-actual"></span> unidades</p>
+                <form id="form-stock">
+                    <div class="form-group">
+                        <label for="tipo-ajuste">Tipo de ajuste:</label>
+                        <select id="tipo-ajuste" class="form-select" required>
+                            <option value="agregar">Agregar (+)</option>
+                            <option value="reducir">Reducir (-)</option>
+                            <option value="establecer">Establecer cantidad exacta</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cantidad-ajuste">Cantidad:</label>
+                        <input type="number" id="cantidad-ajuste" class="form-input" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="motivo-ajuste">Motivo:</label>
+                        <textarea id="motivo-ajuste" class="form-textarea" rows="2" placeholder="Ej: Recibido de proveedor, merma, inventario..."></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-cancel" onclick="cerrarModalStock()">Cancelar</button>
+                        <button type="submit" class="btn-primary">Ajustar Stock</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function logout() {
+            localStorage.removeItem("usuario");
+            window.location.href = "login.html";
+        }
+
+        // Proteger página solo para admin
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof protegerPagina === 'function') {
+                protegerPagina(["admin"]);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

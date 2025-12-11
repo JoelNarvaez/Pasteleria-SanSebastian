@@ -1,0 +1,308 @@
+/* Fuente */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f9eef3; 
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR LATERAL */
+.sidebar {
+    width: 230px;
+    background: #ffffff;
+    border-right: 2px solid rgba(255, 182, 193, 0.25);
+
+    padding: 25px 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    position: fixed;       /* 🔥 sidebar fijo */
+    top: 0;
+    bottom: 0;
+
+    box-shadow: 4px 0 12px rgba(0,0,0,0.05);
+}
+
+.sidebar .brand {
+    text-align: left;
+    padding-left: 10px;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    padding: 12px 15px;
+    border-radius: 10px;
+
+    color: #444;
+    text-decoration: none;
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.sidebar nav a:hover {
+    background: #ffe1e9;
+    color: #d42f5e;
+}
+
+.logout-btn {
+    margin-top: auto;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+
+    background: #ff6b81;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #ff4757;
+}
+
+/* AREA DE CONTENIDO */
+.content {
+    margin-left: 260px; 
+}
+
+/* HEADER DEL DASHBOARD */
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.header p {
+    margin-top: 5px;
+    color: #777;
+    font-size: 17px;
+}
+
+/* TARJETAS MÉTRICAS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 🔥 4 columnas */
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+
+    border: 2px solid rgba(255, 182, 193, 0.25);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.07);
+    transition: 0.25s;
+
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card .number {
+    font-size: 32px;
+    font-weight: 600;
+    margin-top: 8px;
+    color: #ff4f7d;
+}
+
+/* PANEL LISTA */
+
+.panel {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+
+    border: 2px solid rgba(255, 182, 193, 0.25);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.07);
+}
+
+.panel h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.table th {
+    font-weight: 600;
+}
+
+/* Topbar */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 15px 40px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#menuNavegacion a {
+    margin: 0 12px;
+    color: #333;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+#menuNavegacion a:hover {
+    background: #ffe0e8;
+}
+
+.logout-btn {
+    background: #ff6b9b;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background: #ff4f85;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.venta-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 10px 20px;
+}
+
+/* GRID */
+.venta-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* CARDS */
+.card-box {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.card-box h3 {
+    margin-bottom: 15px;
+}
+
+/* INPUTS */
+select, input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+/* TABLA */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    background: #f0f0f0;
+    padding: 8px;
+}
+
+.table td {
+    padding: 8px;
+}
+
+/* BOTÓN ELIMINAR */
+.btn-del {
+    padding: 4px 8px;
+    background: #ff4e4e;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* BOTÓN AGREGAR */
+.btn-add {
+    background: #39b54a;
+    width: 100%;
+    padding: 14px;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-add:hover {
+    background: #2d9c3d;
+}
+
+/* BOTÓN GUARDAR */
+.btn-save {
+    background: #007bff;
+    width: 100%;
+    padding: 16px;
+    color: white;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-save:hover {
+    background: #005fcc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .venta-grid {
+        grid-template-columns: 1fr;
+    }
+}

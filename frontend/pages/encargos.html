@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encargos | Pastelería</title>
+    <link rel="stylesheet" href="../css/encargos.css">
+    
+    <!-- Control de acceso -->
+    <script defer src="../js/auth.js"></script>
+    <script defer src="../js/turno.js"></script>
+    <!-- Lógica de encargos -->
+    <script defer src="../js/encargos.js"></script>
+</head>
+
+<body>
+
+    <!--              SIDEBAR IZQUIERDA        -->
+    <aside class="sidebar">
+        <h2 class="brand">Pastelería</h2>
+
+        <nav id="menuNavegacion">
+            <a href="dashboard.html">Nueva Venta</a>
+            <a href="encargos.html" class="active">Encargos</a>
+            <a href="inventario.html">Inventario</a>
+            <a href="productos.html">Productos</a>
+            <a href="turnos.html">Abrir/Cerrar Turno</a>
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
+    </aside>
+
+    <!--              CONTENIDO                -->
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+        <header class="page-header">
+            <div>
+                <h1 class="page-title">Pedidos Especiales</h1>
+                <p class="page-subtitle">Gestiona los encargos personalizados</p>
+            </div>
+        </header>
+
+        <!-- DASHBOARD DE ENCARGOS -->
+        <section class="dashboard-encargos">
+            
+            <!-- RESUMEN GENERAL -->
+            <div class="resumen-encargos">
+                <div class="stat-card">
+                    <div class="stat-label">Total Encargos</div>
+                    <div class="stat-value" id="total-encargos">0</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Pendientes</div>
+                    <div class="stat-value" id="total-pendientes">0</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">Entregados</div>
+                    <div class="stat-value" id="total-completados">0</div>
+                </div>
+                <div class="stat-card primary">
+                    <div class="stat-label">Ingresos Totales</div>
+                    <div class="stat-value" id="ingresos-totales">$0.00</div>
+                </div>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="filtros-encargos">
+                <button class="filtro-btn active" data-estado="todos" onclick="filtrarEncargos('todos')">
+                    Todos
+                </button>
+                <button class="filtro-btn" data-estado="pendiente" onclick="filtrarEncargos('pendiente')">
+                    Pendientes
+                </button>
+                <button class="filtro-btn" data-estado="entregado" onclick="filtrarEncargos('entregado')">
+                    Entregados
+                </button>
+            </div>
+
+            <!-- LISTA DE ENCARGOS EN CARDS -->
+            <div class="encargos-grid" id="encargos-grid">
+                <div class="empty-state-card">
+                    <p>No hay encargos registrados</p>
+                    <p style="font-size: 14px; color: var(--text-gray);">Presiona el botón + para crear uno</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BOTÓN FLOTANTE PARA NUEVO ENCARGO -->
+    <button class="fab-button" onclick="abrirModalNuevoEncargo()" title="Nuevo Encargo">
+        <span style="font-size: 28px; font-weight: 700;">+</span>
+    </button>
+
+    <!-- MODAL AGREGAR CLIENTE -->
+    <div id="modal-cliente" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agregar Nuevo Cliente</h3>
+                <button class="modal-close" onclick="cerrarModalCliente()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-cliente">
+                    <div class="form-group">
+                        <label for="nuevo-nombre">Nombre completo:</label>
+                        <input type="text" id="nuevo-nombre" class="form-input" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nuevo-telefono">Teléfono:</label>
+                        <input type="tel" id="nuevo-telefono" class="form-input" placeholder="Ej: 4491234567" required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-cancel" onclick="cerrarModalCliente()">Cancelar</button>
+                        <button type="submit" class="btn btn-save">Guardar Cliente</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CREAR/EDITAR ENCARGO -->
+    <div id="modal-encargo" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="modal-encargo-titulo">Nuevo Encargo</h3>
+                <button class="modal-close" onclick="cerrarModalEncargo()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-encargo">
+                    
+                    <!-- CLIENTE CON BOTÓN AGREGAR -->
+                    <div class="form-group">
+                        <label for="cliente">Cliente:</label>
+                        <div class="input-with-button">
+                            <select id="cliente" class="form-select" required></select>
+                            <button type="button" class="btn-add-client" onclick="abrirModalCliente()" title="Agregar nuevo cliente">
+                                +
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FECHA DE ENTREGA -->
+                    <div class="form-group">
+                        <label for="fecha_entrega">Fecha de entrega:</label>
+                        <input type="date" id="fecha_entrega" class="form-input" required>
+                    </div>
+
+                    <!-- NOTAS -->
+                    <div class="form-group">
+                        <label for="notas">Notas especiales:</label>
+                        <textarea id="notas" class="form-textarea" rows="3" placeholder="Especificaciones del encargo..."></textarea>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- AGREGAR PRODUCTOS -->
+                    <h4 class="subsection-title">Agregar Productos</h4>
+
+                    <div class="form-group">
+                        <label for="producto">Producto:</label>
+                        <select id="producto" class="form-select"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cantidad">Cantidad:</label>
+                        <input type="number" id="cantidad" class="form-input" min="1" value="1">
+                    </div>
+
+                    <p class="stock-display">
+                        Stock disponible: <strong id="stock-disponible" class="stock-number">0</strong>
+                    </p>
+
+                    <button type="button" class="btn btn-add" onclick="agregarProducto()">
+                        Agregar al Encargo
+                    </button>
+
+                    <div class="divider"></div>
+
+                    <!-- TABLA DE PRODUCTOS -->
+                    <h4 class="subsection-title">Productos del Encargo</h4>
+
+                    <div class="table-container-small">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Cant.</th>
+                                    <th>Precio</th>
+                                    <th>Total</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-detalle">
+                                <tr>
+                                    <td colspan="5" class="empty-state">Sin productos</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- TOTALES -->
+                    <div class="totales-section">
+                        <div class="totales-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal" class="amount">$0.00</span>
+                        </div>
+                        <div class="form-group-inline">
+                            <label for="anticipo">Anticipo:</label>
+                            <input type="number" id="anticipo" class="form-input-inline" value="0" min="0" step="0.01">
+                        </div>
+                        <div class="totales-row total-final">
+                            <span>Total a pagar:</span>
+                            <span id="total" class="amount-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- BOTONES -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-cancel" onclick="cerrarModalEncargo()">Cancelar</button>
+                        <button type="submit" id="btn-guardar" class="btn btn-save">
+                            Guardar Encargo
+                        </button>
+                        <button type="button" id="btn-actualizar" class="btn btn-update" style="display:none;" onclick="actualizarEncargo()">
+                            Actualizar Encargo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL VER ENCARGO -->
+    <div id="modal-ver-encargo" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Detalles del Encargo</h3>
+                <button class="modal-close" onclick="cerrarModalVerEncargo()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-ver-contenido">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function logout() {
+            localStorage.removeItem("usuario");
+            window.location.href = "login.html";
+        }
+
+        // Proteger página y verificar turno
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof protegerPagina === 'function') {
+                protegerPagina(["empleado"]);
+            }
+            if (typeof verificarTurno === 'function') {
+                verificarTurno();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

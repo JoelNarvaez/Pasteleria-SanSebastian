@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | Pastelería</title>
+    <link rel="stylesheet" href="../css/reportes.css">
+    
+    <!-- Control de acceso -->
+    <script defer src="../js/auth.js"></script>
+    <!-- Lógica de reportes -->
+    <script defer src="../js/reportes.js"></script>
+</head>
+
+<body>
+
+    <!--              SIDEBAR IZQUIERDA        -->
+    <aside class="sidebar">
+        <h2 class="brand">Pastelería</h2>
+
+        <nav id="menuNavegacion">
+            <a href="dashboard.html">Nueva Venta</a>
+            <a href="inventario.html">Inventario</a>
+            <a href="reportes.html" class="active">Reportes</a>
+        </nav>
+
+        <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
+    </aside>
+
+    <!--              CONTENIDO                -->
+    <main class="main-content">
+
+        <!-- ENCABEZADO -->
+        <header class="page-header">
+            <div>
+                <h1 class="page-title">Reportes y Estadísticas </h1>
+                <p class="page-subtitle" id="usuario-info">Cargando...</p>
+            </div>
+        </header>
+
+        <!-- GRID DE REPORTES -->
+        <section class="reportes-wrapper">
+            
+            <!-- COLUMNA IZQUIERDA - CONTROLES -->
+            <div class="controles-panel">
+                
+                <!-- REPORTE DEL DÍA -->
+                <div class="card reporte-card">
+                    <h3 class="card-title">Reporte del Día</h3>
+                    <p class="card-description">Visualiza las ventas y movimientos del día actual</p>
+                    
+                    <button class="btn btn-primary" onclick="cargarReporteDia()">
+                        Ver Reporte del Día
+                    </button>
+                </div>
+
+                <!-- REPORTE POR PRODUCTO -->
+                <div class="card reporte-card">
+                    <h3 class="card-title">Reporte por Producto</h3>
+                    <p class="card-description">Analiza las ventas agrupadas por producto</p>
+                    
+                    <button class="btn btn-success" onclick="cargarReporteProductos()">
+                        Generar Reporte
+                    </button>
+                </div>
+
+                <!-- REPORTE POR RANGO -->
+                <div class="card reporte-card">
+                    <h3 class="card-title">Reporte por Rango de Fechas</h3>
+                    <p class="card-description">Consulta ventas en un período específico</p>
+                    
+                    <div class="form-group">
+                        <label for="desde">Desde:</label>
+                        <input type="date" id="desde" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hasta">Hasta:</label>
+                        <input type="date" id="hasta" class="form-input">
+                    </div>
+
+                    <button class="btn btn-info" onclick="cargarReporteRango()">
+                        Consultar Rango
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- COLUMNA DERECHA - RESULTADOS -->
+            <div class="resultados-panel">
+                
+                <!-- RESULTADOS GENERALES -->
+                <div class="card resultados-card">
+                    <h3 class="card-title">Resultados</h3>
+                    
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="dia">Día</button>
+                        <button class="tab-btn" data-tab="productos">Productos</button>
+                        <button class="tab-btn" data-tab="rango">Rango</button>
+                    </div>
+
+                    <!-- REPORTE DEL DÍA -->
+                    <div id="tab-dia" class="tab-content active">
+                        <div id="reporte-dia" class="reporte-visual">
+                            <div class="empty-reporte">
+                                Haz clic en "Ver Reporte del Día" para cargar los datos
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REPORTE POR PRODUCTOS -->
+                    <div id="tab-productos" class="tab-content">
+                        <div id="reporte-productos" class="reporte-visual">
+                            <div class="empty-reporte">
+                                Haz clic en "Generar Reporte" para ver las ventas por producto
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REPORTE POR RANGO -->
+                    <div id="tab-rango" class="tab-content">
+                        <div id="reporte-rango" class="reporte-visual">
+                            <div class="empty-reporte">
+                                Selecciona un rango de fechas y haz clic en "Consultar Rango"
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        function logout() {
+            localStorage.removeItem("usuario");
+            location.href = "login.html";
+        }
+
+        // Sistema de tabs
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('tab-btn')) {
+                // Remover active de todos los tabs
+                document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // Activar el tab clickeado
+                e.target.classList.add('active');
+                const tabId = 'tab-' + e.target.dataset.tab;
+                document.getElementById(tabId).classList.add('active');
+            }
+        });
+
+        // Proteger página
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof protegerPagina === 'function') {
+                protegerPagina(["admin"]);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

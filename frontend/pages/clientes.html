@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clientes</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Redirección si no existe sesión guardada
+    if (!localStorage.getItem("usuario")) {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body>
+
+  <h1>Gestión de Clientes</h1>
+
+  <h2>Registrar / Modificar Cliente</h2>
+
+  <form id="form-cliente">
+
+     <!-- Campos del formulario -->
+    <input type="text" id="nombre" placeholder="Nombre del cliente" required>
+    <input type="text" id="telefono" placeholder="Teléfono" required>
+    <!-- Botones según acción -->
+    <button type="submit" id="btn-guardar">Guardar Cliente</button>
+    <button type="button" id="btn-actualizar" style="display:none;">Actualizar Cliente</button>
+
+  </form>
+
+  <hr>
+
+  <h2>Lista de Clientes</h2>
+  <!-- Tabla donde se cargan los registros -->
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Teléfono</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-clientes"></tbody>
+  </table>
+
+  <!-- Cierre de sesión -->
+  <button onclick="logout()">Cerrar sesión</button>
+
+  <script>
+  function logout() {
+    // Eliminación de datos de sesión
+    localStorage.removeItem("usuario");
+    window.location.href = "login.html";
+  }
+  </script>
+
+<!-- Verificación de permisos -->
+  <script src="auth.js"></script>
+  <script>
+    protegerPagina(["empleado", "admin"]);
+  </script>
+
+<!-- Lógica CRUD de clientes -->
+  <script src="clientes.js"></script>
+</body>
+</html>

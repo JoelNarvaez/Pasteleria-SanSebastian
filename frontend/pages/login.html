@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - Pastelería</title>
+
+  <link rel="stylesheet" href="../css/login.css">
+  <!-- Fuente usada en la interfaz -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="bg-pattern"></div>
+  <!-- Contenedor general del formulario -->
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <h1 class="brand-title">Pastelería <span>San Sebastian</span></h1>
+
+      <p class="subtitle">Bienvenido de nuevo, por favor inicia sesión</p>
+
+       <!-- Formulario de acceso -->
+      <form id="form-login" autocomplete="off">
+
+        <!-- Campo de contraseña -->
+        <div class="input-group">
+          <label>Usuario</label>
+          <div class="input-icon">
+            <span>👤</span>
+            <input type="text" id="username" placeholder="Ingresa tu usuario" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Contraseña</label>
+          <div class="input-icon">
+            <span></span>
+            <input type="password" id="password" placeholder="Tu contraseña" required>
+          </div>
+        </div>
+
+         <!-- Mensaje de error dinámico -->
+        <p id="error" class="error-msg"></p>
+
+         <!-- Botón de inicio de sesión -->
+        <button type="submit" class="btn-login">Ingresar</button>
+
+      </form>
+      <footer class="footer">
+      </footer>
+    </div>
+  </div>
+
+<!-- Lógica de validación e inicio de sesión -->
+  <script src="../js/login.js"></script>
+</body>
+</html>
